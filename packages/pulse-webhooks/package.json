@@ -27,7 +27,8 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:integration": "INTEGRATION_TESTS=true vitest run test/integration",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "bin": {
     "orbital-dlq": "./bin/orbital-dlq"

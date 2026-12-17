@@ -31,23 +31,32 @@ Thank you for your interest in contributing. This guide covers everything you ne
 git clone https://github.com/orbital-stellar/orbital_stellar.git
 cd orbital_stellar
 pnpm install
+pnpm build
 ```
 
-That installs all workspace packages. No additional steps are needed to run the test suite or typecheck.
+`pnpm install` installs all workspace packages; `pnpm build` is needed once after it, because packages import their siblings through `main: ./dist/index.js` and `dist/` is not checked in. Run `pnpm build` again after changing a package that another one imports.
 
 ---
 
 ## Project structure
 
 ```
-orbital/
-├── packages/
+orbital_stellar/
+├── packages/             # the seven npm packages
+│   ├── abi-registry/     # Soroban ABI client, schema helpers, registry publisher
+│   ├── anchor-sdk/       # Stellar anchor SDK (SEP-12, SEP-24, SEP-31)
+│   ├── orbital-indexer/  # discovers unknown contracts' interfaces and publishes them to the ABI registry
 │   ├── pulse-core/       # EventEngine, Watcher, Horizon + Soroban RPC streaming
-│   ├── pulse-webhooks/   # HMAC delivery, retry, SSRF protection
 │   ├── pulse-notify/     # React hooks
-│   └── abi-registry/     # Soroban ABI client, schema helpers, registry publisher
+│   ├── pulse-webhooks/   # HMAC delivery, retry, SSRF protection
+│   └── worker-core/      # the worker definition model for Orbital's worker layer
 ├── apps/
-│   └── web/              # Next.js marketing + documentation site
+│   └── web/              # docs site, registry explorer, demos, worker directory (Next.js)
+├── contracts/            # Soroban contracts (own Cargo workspace)
+├── examples/             # next-starter, express-starter, anchor-starter
+├── data/                 # open data: event taxonomy and entity labels
+├── docs/                 # architecture, cookbook, SEP draft, design notes, runbooks
+├── scripts/              # reference-doc, open-data and Horizon-type generators
 ├── tsconfig.base.json    # Shared TypeScript config
 └── pnpm-workspace.yaml
 ```
@@ -153,7 +162,7 @@ CI runs tests on Node 20 and Node 22. Make sure your changes pass on both.
 3. **Make your changes**, keeping commits focused and conventional.
 4. **Run the full check locally** before pushing:
    ```bash
-   pnpm -r typecheck && pnpm test
+   pnpm build && pnpm -r typecheck && pnpm lint && pnpm test
    ```
 5. **Open the PR** against `main`. Fill in the template - what changed, why, and how to test it.
 6. **Respond to review feedback.** A maintainer will review within a few days.

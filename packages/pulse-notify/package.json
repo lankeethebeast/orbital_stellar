@@ -41,7 +41,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "size": "size-limit",
-    "size:why": "node scripts/why-size.mjs"
+    "size:why": "node scripts/why-size.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@orbital-stellar/pulse-core": "workspace:*"

@@ -22,6 +22,10 @@
 - `specs/community/` - verified canonical spec and `match` verdict for the Comet BLND:USDC pool (`CAS3FL6T...VEAM`).
 - `specs/community/` - verified canonical spec and `match` verdict for the Allbridge Core USDC pool (`CAOTMWRK...PNFT`).
 
+### Fixed
+- `orbital-codegen`'s default RPC for mainnet and futurenet pointed at hosts that do not resolve (`soroban-mainnet.stellar.org`, `soroban-futurenet.stellar.org`). The defaults are now `https://mainnet.sorobanrpc.com` and `https://rpc-futurenet.stellar.org`, from one exported helper, `defaultRpcUrl(network)`.
+- `abi-registry verify` defaulted `--rpc-url` to the testnet RPC even with `--network mainnet`, so verifying a mainnet contract without `--rpc-url` failed. The default now follows `--network`, through the same helper, and `--help` says so. `runVerify`'s `rpcUrl` is optional.
+
 ## [0.2.0] - 2026-09-23
 
 ### Added

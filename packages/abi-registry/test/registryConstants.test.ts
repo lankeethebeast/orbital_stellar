@@ -8,7 +8,9 @@ import {
   ORBITAL_REGISTRY_MAINNET_CONTRACT_ID,
   ORBITAL_REGISTRY_MAINNET_RPC_URL,
   ORBITAL_REGISTRY_MAINNET_PUBLISHER_ADDRESS,
+  defaultRpcUrl,
 } from "../src/registryConstants.js";
+import { defaultRpcUrl as exported } from "../src/index.js";
 
 describe("registry constants", () => {
   it("keeps the testnet passphrase literal in step with the SDK", () => {
@@ -53,5 +55,17 @@ describe("registry constants", () => {
     if (ORBITAL_REGISTRY_MAINNET_CONTRACT_ID !== "") {
       expect(ORBITAL_REGISTRY_MAINNET_CONTRACT_ID).not.toBe(ORBITAL_REGISTRY_TESTNET_CONTRACT_ID);
     }
+  });
+});
+
+describe("defaultRpcUrl", () => {
+  it("names a resolving public endpoint for each network", () => {
+    expect(defaultRpcUrl("testnet")).toBe("https://soroban-testnet.stellar.org");
+    expect(defaultRpcUrl("mainnet")).toBe("https://mainnet.sorobanrpc.com");
+    expect(defaultRpcUrl("futurenet")).toBe("https://rpc-futurenet.stellar.org");
+  });
+
+  it("is exported from the package root", () => {
+    expect(exported).toBe(defaultRpcUrl);
   });
 });

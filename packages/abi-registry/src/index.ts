@@ -89,7 +89,9 @@ export {
   ORBITAL_REGISTRY_MAINNET_PUBLISHER_ADDRESS,
   ORBITAL_REGISTRY_MAINNET_NETWORK_PASSPHRASE,
   ORBITAL_HOSTED_REGISTRY_BASE_URL,
+  defaultRpcUrl,
 } from "./registryConstants.js";
+export type { SorobanNetwork } from "./registryConstants.js";
 
 export {
   buildOfflineBlobs,

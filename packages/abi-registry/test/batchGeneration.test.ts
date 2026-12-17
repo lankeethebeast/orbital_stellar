@@ -311,7 +311,7 @@ describe("batchGeneration", () => {
         expect(h.registryCtor).not.toHaveBeenCalled();
         expect(result.contracts[0]!.source).toBe("wasm");
         expect(h.discover).toHaveBeenCalledWith({
-          rpcUrl: "https://soroban-mainnet.stellar.org",
+          rpcUrl: "https://mainnet.sorobanrpc.com",
           contractId: USDC,
           network: "mainnet",
         });
@@ -336,7 +336,7 @@ describe("batchGeneration", () => {
           contractId: REGISTRY,
           publisher: "GPUBLISHER",
           networkPassphrase: Networks.PUBLIC,
-          rpcUrl: "https://soroban-mainnet.stellar.org",
+          rpcUrl: "https://mainnet.sorobanrpc.com",
         });
       });
 
@@ -375,7 +375,7 @@ describe("batchGeneration", () => {
         );
 
         const options = h.registryCtor.mock.calls[0]![0];
-        expect(options.rpcUrl).toBe("https://soroban-futurenet.stellar.org");
+        expect(options.rpcUrl).toBe("https://rpc-futurenet.stellar.org");
         expect(options.networkPassphrase).toBe(Networks.FUTURENET);
       });
 

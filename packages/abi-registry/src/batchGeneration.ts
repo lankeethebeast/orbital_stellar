@@ -12,6 +12,7 @@ import { Networks } from "@stellar/stellar-sdk";
 import {
   ORBITAL_REGISTRY_TESTNET_CONTRACT_ID,
   ORBITAL_REGISTRY_PUBLISHER_ADDRESS,
+  defaultRpcUrl,
 } from "./registryConstants.js";
 import {
   loadLockFile,
@@ -304,7 +305,7 @@ async function resolveContractSpec(
   contractConfig: ContractConfig,
 ): Promise<{ spec: ContractSpec; source: "registry" | "well-known" | "wasm" }> {
   const network = contractConfig.network || config.network || "testnet";
-  const rpcUrl = contractConfig.rpcUrl || config.rpcUrl || getDefaultRpcUrl(network);
+  const rpcUrl = contractConfig.rpcUrl || config.rpcUrl || defaultRpcUrl(network);
   const networkPassphrase = getNetworkPassphrase(network);
 
   const registryContractId = config.registryContractId || ORBITAL_REGISTRY_TESTNET_CONTRACT_ID;
@@ -402,22 +403,6 @@ async function resolveContractSpec(
     }
 
     throw new Error(`${baseMessage}: ${String(error)}`, { cause: error });
-  }
-}
-
-/**
- * Gets the default RPC URL for a network
- */
-function getDefaultRpcUrl(network: "mainnet" | "testnet" | "futurenet"): string {
-  switch (network) {
-    case "mainnet":
-      return "https://soroban-mainnet.stellar.org";
-    case "testnet":
-      return "https://soroban-testnet.stellar.org";
-    case "futurenet":
-      return "https://soroban-futurenet.stellar.org";
-    default:
-      return "https://soroban-testnet.stellar.org";
   }
 }
 

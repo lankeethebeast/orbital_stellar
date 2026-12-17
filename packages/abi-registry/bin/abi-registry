@@ -24,8 +24,10 @@ async function main() {
           })
           .option("rpc-url", {
             type: "string",
-            default: "https://soroban-testnet.stellar.org",
-            describe: "Soroban RPC endpoint",
+            describe:
+              "Soroban RPC endpoint. Defaults to the public endpoint for --network: " +
+              "mainnet https://mainnet.sorobanrpc.com, testnet https://soroban-testnet.stellar.org, " +
+              "futurenet https://rpc-futurenet.stellar.org",
           })
           .option("network", {
             type: "string",

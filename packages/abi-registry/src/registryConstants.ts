@@ -24,6 +24,26 @@ export const ORBITAL_REGISTRY_PUBLISHER_ADDRESS =
 /** Default Soroban RPC endpoint URL for Stellar testnet. */
 export const ORBITAL_REGISTRY_TESTNET_RPC_URL = "https://soroban-testnet.stellar.org";
 
+/** A Stellar network Orbital can read contracts from. */
+export type SorobanNetwork = "mainnet" | "testnet" | "futurenet";
+
+/**
+ * The public Soroban RPC endpoint used for `network` when no RPC URL is given: testnet is SDF's
+ * `soroban-testnet.stellar.org`, mainnet is `mainnet.sorobanrpc.com` (as elsewhere in the repo),
+ * and futurenet is SDF's `rpc-futurenet.stellar.org`. The one place these defaults live, so
+ * `orbital-codegen` and `abi-registry verify` agree.
+ */
+export function defaultRpcUrl(network: SorobanNetwork): string {
+  switch (network) {
+    case "mainnet":
+      return "https://mainnet.sorobanrpc.com";
+    case "futurenet":
+      return "https://rpc-futurenet.stellar.org";
+    default:
+      return ORBITAL_REGISTRY_TESTNET_RPC_URL;
+  }
+}
+
 /**
  * Testnet's network passphrase, as a literal.
  *

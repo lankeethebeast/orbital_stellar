@@ -93,6 +93,35 @@ describe("runVerify", () => {
     });
   });
 
+  it("defaults the rpc url from --network when none is given", async () => {
+    for (const [network, rpcUrl] of [
+      ["mainnet", "https://mainnet.sorobanrpc.com"],
+      ["testnet", "https://soroban-testnet.stellar.org"],
+      ["futurenet", "https://rpc-futurenet.stellar.org"],
+    ] as const) {
+      const verify = vi.fn(async () => ({ status: "match" }) as SchemaVerdict);
+      const { rpcUrl: _omitted, ...withoutRpc } = baseOptions({ network });
+
+      await runVerify(withoutRpc, { verify: verify as never });
+
+      expect(verify).toHaveBeenCalledWith(USDC_CONTRACT_ID, expect.objectContaining({}), {
+        rpcUrl,
+        network,
+      });
+    }
+  });
+
+  it("defaults to testnet when neither --network nor --rpc-url is given", async () => {
+    const verify = vi.fn(async () => ({ status: "match" }) as SchemaVerdict);
+    const { rpcUrl: _omitted, network: _network, ...bare } = baseOptions();
+
+    await runVerify(bare, { verify: verify as never });
+
+    expect(verify).toHaveBeenCalledWith(USDC_CONTRACT_ID, expect.objectContaining({}), {
+      rpcUrl: "https://soroban-testnet.stellar.org",
+    });
+  });
+
   it("exits non-zero on mismatch and prints every field-level diff", async () => {
     const verify = stubVerify({
       status: "mismatch",

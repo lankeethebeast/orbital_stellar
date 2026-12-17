@@ -15,6 +15,7 @@ import type { ContractSpec } from "../spec.js";
 import { verifySchema } from "../verifySchema.js";
 import type { SchemaVerdict } from "../verifySchema.js";
 import { wellKnownToContractSpec } from "../wellKnown.js";
+import { defaultRpcUrl } from "../registryConstants.js";
 import type { WellKnownSpecRaw } from "../wellKnown.js";
 
 /**
@@ -38,8 +39,11 @@ export type VerifyCliOptions = {
   contractId: string;
   /** Path to the submitted schema JSON file (`--schema`). */
   schemaPath: string;
-  /** Soroban RPC endpoint to read the deployed contract from. */
-  rpcUrl: string;
+  /**
+   * Soroban RPC endpoint to read the deployed contract from. Defaults to
+   * {@link defaultRpcUrl} for `network` (testnet when no network is given).
+   */
+  rpcUrl?: string;
   /** Network the contract is deployed on. */
   network?: "mainnet" | "testnet" | "futurenet";
   /** Emit the verdict as JSON instead of human-readable text. */
@@ -165,7 +169,7 @@ export async function runVerify(
   let verdict: SchemaVerdict;
   try {
     verdict = await verify(options.contractId, submitted, {
-      rpcUrl: options.rpcUrl,
+      rpcUrl: options.rpcUrl ?? defaultRpcUrl(options.network ?? "testnet"),
       ...(options.network ? { network: options.network } : {}),
     });
   } catch (error) {

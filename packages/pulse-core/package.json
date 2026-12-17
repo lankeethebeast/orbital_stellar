@@ -15,6 +15,7 @@
   "files": [
     "dist",
     "bin",
+    "migrations",
     "README.md",
     "LICENSE"
   ],

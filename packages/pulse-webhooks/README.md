@@ -529,6 +529,22 @@ All three implement the same `RetryQueue` interface (`enqueue`, `dequeue`, `ack`
 
 Note: durable retry queues and the `DeadLetterStore` above solve different problems - the retry queue holds *pending* retries so they survive a restart; the DLQ holds *terminally failed* deliveries (retries exhausted) for inspection and replay. They're independent and can be used together.
 
+## Postgres tables
+
+`PostgresRetryQueue` and `PostgresDeadLetterStore` do not create their tables. The SQL ships in the package, under `migrations/`; apply it once before first use:
+
+| Class | Migration | Table it creates |
+|---|---|---|
+| `PostgresRetryQueue` | `migrations/001_retry_queue.sql` | `pulse_webhook_retry_queue` |
+| `PostgresDeadLetterStore` | `migrations/002_dead_letter.sql` | `pulse_webhook_dead_letters` |
+
+```sh
+psql "$DATABASE_URL" -f node_modules/@orbital-stellar/pulse-webhooks/migrations/001_retry_queue.sql
+psql "$DATABASE_URL" -f node_modules/@orbital-stellar/pulse-webhooks/migrations/002_dead_letter.sql
+```
+
+Both files use `CREATE TABLE IF NOT EXISTS`, so running them again is harmless. They create the default table names; if you pass a different `tableName`, copy the file and change the name in it.
+
 ## Index Requirements for Adapter Authors
 
 If you persist the dead letter store to a database, create these indexes for query efficiency:

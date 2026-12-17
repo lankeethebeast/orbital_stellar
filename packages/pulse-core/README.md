@@ -198,6 +198,24 @@ const store = new FileRegistryStore("/var/data/registrations.json", logger);
 
 `InMemoryRegistryStore` ships as a drop-in for tests and ephemeral deployments where restart-persistence is not needed. Both classes implement `IRegistryStore`.
 
+## Postgres cursor store
+
+`PostgresCursorStore` keeps the cursor in Postgres but does not create its table. The SQL ships in the package as `migrations/001_cursor_store.sql`, which creates `cursor_store`; apply it once before first use:
+
+```sh
+psql "$DATABASE_URL" -f node_modules/@orbital-stellar/pulse-core/migrations/001_cursor_store.sql
+```
+
+It uses `CREATE TABLE IF NOT EXISTS`, so running it again is harmless. Then pass the store to the engine:
+
+```ts
+import { EventEngine, PostgresCursorStore } from "@orbital-stellar/pulse-core";
+import { Pool } from "pg";
+
+const cursorStore = new PostgresCursorStore(new Pool({ connectionString: process.env.DATABASE_URL }));
+const engine = new EventEngine({ network: "mainnet", cursorStore });
+```
+
 ## Design principles
 
 - **Amounts are strings.** Stellar uses 7-decimal fixed-point. JavaScript numbers lose precision. Treat all amounts as strings and delegate arithmetic to `bignumber.js` or similar.

@@ -11,6 +11,7 @@
 
 ### Fixed
 
+- The npm package now includes `migrations/001_cursor_store.sql`, the table `PostgresCursorStore` needs. The README shows how to apply it from `node_modules/@orbital-stellar/pulse-core/migrations/`.
 - The default `SEP41_TAXONOMY` now resolves: `contract.emitted` events from a contract whose ABI spec exposes the SEP-41 functions carry `semantic` (#909).
 
 ## [0.2.0] - 2026-09-23

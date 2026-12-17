@@ -125,6 +125,62 @@ const worker: WorkerDefinition<[string, bigint]> = {
 assertImplementedTrigger(worker.trigger);
 ```
 
+## CLI: `orbital-worker`
+
+The commands below read worker manifests (`schema/examples/` has two). They never ask for a key and never contact a network. `orbital-worker worker <command>` works too.
+
+**`validate <manifest.json>`** prints `ok` and exits 0, or prints each problem with its JSON path and exits 1:
+
+```sh
+$ orbital-worker validate schema/examples/xlm-price-oracle.manifest.json
+ok
+```
+
+**`inspect <manifest.json>`** summarises the manifest: id, name, version, network, trigger, and the target contract, function and parameters:
+
+```sh
+$ orbital-worker inspect schema/examples/xlm-price-oracle.manifest.json
+{
+  "worker": {
+    "id": "example-org/xlm-price-oracle",
+    "name": "XLM Price Oracle Updater",
+    "version": "1.0.0",
+    "network": "mainnet",
+    "trigger": { "class": "cron", "cron": "* * * * *", "timezone": "UTC", "windowSec": 30 },
+    "target": {
+      "contractId": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+      "function": "update_price",
+      "params": [{ "name": "price", "type": "u128" }, { "name": "source", "type": "symbol" }]
+    }
+  }
+}
+```
+
+**`dry-run <manifest.json> [--count N] [--from TIME]`** shows the call the worker would make and its next `N` fire times (default 5), computed from the manifest's cron trigger after `--from` (default now). Nothing is signed or submitted:
+
+```sh
+$ orbital-worker dry-run schema/examples/xlm-price-oracle.manifest.json --count 2 --from 2026-12-17T10:00:30Z
+{
+  "worker": { "id": "example-org/xlm-price-oracle", "name": "XLM Price Oracle Updater", "network": "mainnet" },
+  "call": {
+    "contractId": "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM",
+    "function": "update_price",
+    "params": [{ "name": "price", "type": "u128" }, { "name": "source", "type": "symbol" }]
+  },
+  "nextFires": ["2026-12-17T10:01:00.000Z", "2026-12-17T10:02:00.000Z"],
+  "note": "Dry run: nothing is signed or submitted, and no network is contacted."
+}
+```
+
+**`list --dir <directory>`** summarises every `.json` manifest in a directory, as `inspect` does, and lists the files that are not valid manifests under `invalid` (exit 1 when there are any):
+
+```sh
+$ orbital-worker list --dir schema/examples
+{ "dir": "schema/examples", "workers": [{ "file": "liquidity-pool-rebalancer.manifest.json", "id": "example-org/liquidity-pool-rebalancer", ... }, ...], "invalid": [] }
+```
+
+`register` and `run` are unchanged.
+
 ## API
 
 ### `WorkerDefinition<TArgs>`
